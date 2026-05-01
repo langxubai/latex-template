@@ -1,0 +1,76 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{latex-physics}[2026/03/12 v1.0 Custom Physics Macros and Environments]
+
+% 语言选项:
+%   \usepackage[english]{latex-physics}  % 默认英文
+%   \usepackage[chinese]{latex-physics}  % 中文定理名并加载 ctex
+\RequirePackage{iftex}
+\newif\ifLP@chinese
+\LP@chinesefalse
+
+\DeclareOption{english}{\LP@chinesefalse}
+\DeclareOption{chinese}{\LP@chinesetrue}
+\DeclareOption{cn}{\LP@chinesetrue}
+\DeclareOption{zh}{\LP@chinesetrue}
+\DeclareOption*{%
+  \PackageWarning{latex-physics}{Unknown option '\CurrentOption'}%
+}
+\ExecuteOptions{english}
+\ProcessOptions\relax
+
+% 编码支持
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T1]{fontenc}
+\fi
+\ifLP@chinese
+  \RequirePackage[UTF8,fontset=fandol]{ctex}
+\fi
+
+% 引入依赖
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{mathtools}
+\RequirePackage{physics}
+\RequirePackage{braket}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{amsthm}
+\RequirePackage[colorlinks=true, linkcolor=blue, citecolor=red]{hyperref}
+
+% 定义定理环境
+\ifLP@chinese
+  \theoremstyle{plain}
+  \newtheorem{theorem}{定理}[section]
+  \newtheorem{lemma}[theorem]{引理}
+  \newtheorem{proposition}[theorem]{命题}
+  \newtheorem{corollary}[theorem]{推论}
+
+  \theoremstyle{definition}
+  \newtheorem{definition}{定义}[section]
+  \newtheorem{example}{例}[section]
+
+  \theoremstyle{remark}
+  \newtheorem{remark}{注}
+\else
+  \theoremstyle{plain}
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+
+  \theoremstyle{definition}
+  \newtheorem{definition}{Definition}[section]
+  \newtheorem{example}{Example}[section]
+
+  \theoremstyle{remark}
+  \newtheorem{remark}{Remark}
+\fi
+
+% 自定义命令
+\providecommand{\mH}{\mathcal{H}}
+\providecommand{\eff}{\mathrm{eff}}
+\providecommand{\dd}{}
+\renewcommand{\dd}{\mathrm{d}}
+
+\endinput % 标记宏包文件结束
