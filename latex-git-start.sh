@@ -5,6 +5,33 @@ GREEN='\033[0;32m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
+usage() {
+    echo "用法: $(basename "$0") [目标文件夹]"
+    echo "不提供目标文件夹时，初始化当前目录。"
+}
+
+if [ "$#" -gt 1 ]; then
+    echo -e "${RED}错误: 最多只能指定一个目标文件夹。${NC}"
+    usage
+    exit 1
+fi
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+    usage
+    exit 0
+fi
+
+TARGET_DIR="${1:-.}"
+if [ ! -d "$TARGET_DIR" ]; then
+    echo -e "${RED}错误: 目标文件夹不存在或不是目录: $TARGET_DIR${NC}"
+    exit 1
+fi
+
+if ! cd -- "$TARGET_DIR"; then
+    echo -e "${RED}错误: 无法进入目标文件夹: $TARGET_DIR${NC}"
+    exit 1
+fi
+
 # 1. 检查必备依赖: git 和 gh (GitHub CLI)
 if ! command -v git &> /dev/null; then
     echo -e "${RED}错误: 未安装 git，请先安装。${NC}"
@@ -16,7 +43,7 @@ if ! command -v gh &> /dev/null; then
     exit 1
 fi
 
-# 2. 获取当前文件夹名称作为仓库名
+# 2. 获取目标文件夹名称作为仓库名
 REPO_NAME=$(basename "$PWD")
 
 # 检查名字是否带空格并提示用户
