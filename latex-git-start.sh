@@ -160,6 +160,7 @@ if [ ! -f "latex-physics.sty" ]; then
 % 引入依赖
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
+\RequirePackage{bbm}
 \RequirePackage{mathtools}
 \RequirePackage{physics}
 \RequirePackage{braket}
